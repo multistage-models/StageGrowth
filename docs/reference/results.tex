@@ -1,0 +1,355 @@
+% Numbered statements and proofs from Population Growth in Multistage Models of Cell Division.
+% These LaTeX excerpts follow the order of the manuscript.
+
+% Lemma 1
+\begin{lemma}\label{lem:mean-eigenvectors}
+    For $t\geq 0$, every left or right eigenvector of $A$ with eigenvalue~$\rho$ is a left or right eigenvector, respectively, of $M(t)$ with eigenvalue~$e^{\rho t}$.
+\end{lemma}
+\begin{proof}
+    If $A\xi=\rho\xi$, then $A^r\xi=\rho^r\xi$ for every integer~$r\geq 0$.
+    The exponential series therefore gives
+    \[
+        M(t)\xi=\sum_{r=0}^{\infty}\frac{t^r}{r!}A^r\xi
+        =\sum_{r=0}^{\infty}\frac{(t\rho)^r}{r!}\xi=e^{\rho t}\xi.
+    \]
+    Similarly, if $u^\top A=\rho u^\top$, then $u^\top A^r=\rho^r u^\top$ for every integer~$r\geq 0$, and the same series gives $u^\top M(t)=e^{\rho t}u^\top$.
+\end{proof}
+
+% Lemma 2
+\begin{lemma}
+    If $A$ is diagonalizable, then $M(t)$ is diagonalizable for every $t\geq 0$.
+\end{lemma}
+\begin{proof}
+    Assume $A$ is diagonalizable, then by definition there exists some invertible matrix~$P$ and diagonal matrix~$D$ such that $P^{-1}AP=D$.
+    Observe, under the condition of the convergence of $\exp{(At)}$:
+    \begin{align*}
+        P^{-1}M(t)P&=
+        P^{-1}\left(\sum_{r=0}^{\infty} \frac{t^r A^r}{r!}\right)P =
+        \sum_{r=0}^{\infty} \frac{t^r P^{-1}A^rP}{r!}=\\&=
+        \sum_{r=0}^{\infty} \frac{t^r P^{-1}AP\cdots P^{-1}AP}{r!}=
+        \sum_{r=0}^{\infty} \frac{t^r D^r}{r!}=e^{tD}
+    \end{align*}
+    Since $D^0=I$ and $D^r$ is diagonal for every integer~$r\geq 1$, the exponential series shows that $e^{tD}$ is diagonal.
+\end{proof}
+
+% Proposition 3
+\begin{proposition}[Dominant eigenvalue of the mean matrix~$M(t)$]\label{prop:dominant-mean-eigenvalue}
+    The following hold:
+    \begin{romanenumerate}
+        \item\label{part:positive-eigenvectors} The matrix~$A$ has a simple real eigenvalue~$\rho_1$ with a strictly positive left eigenvector~$u_1$ and a strictly positive right eigenvector~$\xi_1$.
+        \item\label{part:generator-eigenvalue} The eigenvalue~$\rho_1$ is positive, and every other eigenvalue~$\rho$ of $A$ satisfies $\operatorname{Re}(\rho)<\rho_1$.
+        \item\label{part:mean-matrix} For every $t>0$, the mean matrix~$M(t)$ has strictly positive entries and dominant eigenvalue~$e^{t\rho_1}$ with left eigenvector~$u_1$ and right eigenvector~$\xi_1$.
+    \end{romanenumerate}
+\end{proposition}
+\begin{proof}
+    To show~(\ref{part:positive-eigenvectors}), observe that the off-diagonal entries of $A$ are nonnegative, and $A$ is irreducible because the stages form a cycle with positive transition rates.
+    Applying the Perron--Frobenius theorem to $A+cI$ with $c=\max_i\lambda_i$ and subtracting $c$ from its eigenvalues gives a simple real eigenvalue~$\rho_1$ of $A$ with strictly positive left and right eigenvectors $u_1$ and $\xi_1$, respectively.
+
+    To show~(\ref{part:generator-eigenvalue}), first observe that every other eigenvalue~$\rho$ of $A$ satisfies $|\rho+c|\leq\rho_1+c$ and $\rho+c\neq\rho_1+c$, hence $\operatorname{Re}(\rho)<\rho_1$.
+    The row sums of $A$ are zero except for the last, which is $\lambda_n$.
+    Multiplying $u_1^\top A=\rho_1 u_1^\top$ by the all-ones vector gives $\rho_1\sum_{i=1}^n (u_1)_i=\lambda_n(u_1)_n$, so $\rho_1>0$.
+
+    Finally, to show~(\ref{part:mean-matrix}), we first establish that $M(t)$ has strictly positive entries for every $t>0$.
+    Fix $t>0$ and stages~$i,j\in\{1,\ldots,n\}$.
+    Since the stage waiting times are independent and exponentially distributed with positive rates, a lineage starting in stage~$i$ has positive probability of reaching stage~$j$ before time~$t$ and remaining there until~$t$.
+    Thus $m_{i,j}(t)>0$ for all $i,j$ and every $t>0$, so our branching process is positive regular.
+    By Lemma~\ref{lem:mean-eigenvectors}, $u_1$ and $\xi_1$ are left and right eigenvectors of $M(t)$ for $e^{t\rho_1}$.
+    Since $M(t)$ has strictly positive entries for $t>0$ and $\xi_1$ is strictly positive, the Perron--Frobenius theorem identifies $e^{t\rho_1}$ as its unique eigenvalue of largest modulus.
+\end{proof}
+
+% Theorem 4
+\begin{theorem}[Population growth]\label{thm:population-growth}
+Suppose that the initial population is nonzero.
+Let $\rho_1$ be the dominant eigenvalue of $A$ and $u_1$ its positive left eigenvector normalized by $|u_1|_1=1$.
+There is an almost surely positive, finite random variable~$\tilde W_1$ such that
+\[
+    e^{-\rho_1 t} S(t) \longrightarrow \tilde W_1 u_1
+    \qquad \text{almost surely as }t\to\infty.
+\]
+In particular, $t^{-1}\log |S(t)|_1\to\rho_1$ almost surely.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:dominant-mean-eigenvalue}(\ref{part:mean-matrix}), $m_{i,j}(t)>0$ for every $t>0$ and every pair of stages~$i,j$, so a cell in any stage can give rise to a cell in any other stage with positive probability.
+Thus the branching process is irreducible.
+In our model, Proposition~\ref{prop:dominant-mean-eigenvalue}(\ref{part:generator-eigenvalue}) gives $\rho_1>0$, so the expected population size grows asymptotically at exponential rate~$\rho_1$.
+For a parent of type~$i$, let $K_j$ denote its number of offspring of type~$j$.
+Each particle produces at most two offspring, so $K_j\log K_j\leq 2\log 2$.
+Moreover, the population survives almost surely since every particle leaves at least one offspring.
+For a single initial cell of any stage, the continuous-time Kesten--Stigum theorem~\cite[Theorem~2.1(b)]{georgii_baake_2003} therefore gives the stated vector limit with $0<\tilde W_1<\infty$ almost surely.
+
+Taking the $\ell_1$~norm gives $e^{-\rho_1t}|S(t)|_1\to\tilde W_1$ almost surely, which concludes the proof after taking logarithms and dividing by~$t$.
+\end{proof}
+
+% Theorem 5
+\begin{theorem}[Limiting stage proportions]\label{thm:stage-fractions}
+Under the assumptions of Theorem~\ref{thm:population-growth}, the stage proportions satisfy
+\[
+    \lim_{t\to\infty}\frac{S(t)}{|S(t)|_1}=u_1 \qquad\text{almost surely}.
+\]
+The expected stage proportions have the same limit:
+\[
+    \lim_{t\to\infty}\E\!\left[\frac{S(t)}{|S(t)|_1}\right]=u_1.
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:population-growth}, $e^{-\rho_1t}S(t)\to\tilde W_1u_1$ almost surely.
+Since $|u_1|_1=1$, taking the $\ell_1$~norm gives $e^{-\rho_1t}|S(t)|_1\to\tilde W_1$.
+As $\tilde W_1>0$ almost surely, dividing gives $S(t)/|S(t)|_1\to u_1$ almost surely.
+Since $0\leq S_i(t)/|S(t)|_1\leq 1$ for every stage~$i$, dominated convergence gives $\E[S_i(t)/|S(t)|_1]\to (u_1)_i$ as $t\to\infty$.
+\end{proof}
+
+% Proposition 6
+\begin{proposition}\label{prop:homogeneous-spectrum}
+    Suppose that all stages have the same transition rate~$\lambda>0$.
+    For $k=1,\ldots,n$, let $\omega_k=e^{2\pi\mathrm{i}(k-1)/n}$ and $\alpha_{k}=2^{1/n}\omega_k$.
+    Then the eigenvalues of $A$ are
+    \[
+        \rho_k=\lambda\left(\alpha_{k}-1\right)
+        \qquad\text{for } k=1,\ldots,n.
+    \]
+    The corresponding left and right eigenvectors are given, up to nonzero scalar multiples, by
+    \[
+        u_k=\begin{pmatrix}
+            1\\
+            \alpha_{k}^{-1}\\
+            \vdots\\
+            \alpha_{k}^{-(n-1)}
+        \end{pmatrix}
+        \qquad\text{and}\qquad
+        \xi_k=\begin{pmatrix}
+            1\\
+            \alpha_{k}\\
+            \vdots\\
+            \alpha_{k}^{n-1}
+        \end{pmatrix}.
+    \]
+\end{proposition}
+\begin{proof}
+For $n=1$, the claim follows from $A=(\lambda)$.
+Suppose that $n\geq2$, fix $k\in\{1,\ldots,n\}$, and write $\alpha=\alpha_{k}$.
+Since $\omega_k^n=1$, we have $\alpha^n=2$.
+For the vectors displayed above, the form of $A$ gives
+\[
+    (A+\lambda I)\xi_k=\lambda\left(\alpha,\ldots,\alpha^{n-1},2\right)^\top
+    =\lambda\alpha\,\xi_k
+\]
+and
+\[
+    u_k^\top(A+\lambda I)=\lambda\left(2\alpha^{-(n-1)},1,\ldots,\alpha^{-(n-2)}\right)
+    =\lambda\alpha\,u_k^\top.
+\]
+Thus $\xi_k$ and $u_k$ are right and left eigenvectors of $A$ for $\rho_k=\lambda(\alpha-1)$.
+The $n$ values of $\alpha_{k}$ are distinct, so these are all the eigenvalues of $A$.
+\end{proof}
+
+% Lemma 7
+\begin{lemma}[Decay of first moment]\label{lem:stage-first-moment}
+For each $i=2,\ldots,n$, the mean of the scaled coordinate $e^{-\rho_1t}\xi_i^\top S(t)$ tends to zero as $t\to\infty$.
+More precisely, it satisfies
+\[
+    \left|\E\!\left[e^{-\rho_1t}\xi_i^\top S(t)\right]\right|
+    =O\!\left(e^{(\operatorname{Re}(\rho_i)-\rho_1)t}\right).
+\]
+\end{lemma}
+\begin{proof}
+    By Athreya~\cite[Proposition~2]{SomeResults}, $\{\xi_i^T S(t)e^{-\rho_i t}\}$ is a martingale. And so:
+\begin{align}
+    \E\!\left[e^{-\rho_i t}\xi_i^\top S(t)\right]
+        &= \xi_i^\top e_1 \notag\\
+    \E\!\left[e^{-\rho_1 t}\xi_i^\top S(t)\right]
+        &= e^{(\rho_i-\rho_1)t}\,\xi_i^\top e_1 \label{eq:scaled-first-moment}
+\end{align}
+Since for each $i=2,\ldots,n$, we have $\rho_1>\operatorname{Re}{(\rho_i)}$, and thus:
+\begin{align*}
+    \lim_{t\rightarrow \infty} \E\left[ \xi_i^T S(t)e^{-\rho_1 t}\right]=0
+\end{align*}
+Taking absolute values in Equation~\eqref{eq:scaled-first-moment} gives the stated rate.
+\end{proof}
+
+% Lemma 8
+\begin{lemma}[Decay of second moment]\label{lem:stage-second-moment}
+
+    For each $i=2,\ldots,n$, the second moment of the scaled coordinate $e^{-\rho_1t} \xi_i^\top S(t)$ tends to zero as $t\to\infty$.
+    More precisely, it satisfies $\E\left[ |\xi_i^TS(t)e^{-\rho_1t}|^2\right]= O\!\left(e^{2(\operatorname{Re}(\rho_i )-\rho_1)t}+e^{-\rho_1 t}\right)$.
+\end{lemma}
+\begin{proof}
+    First, note that:
+\begin{align*}
+    \E\left[ \left|\xi_i^TS(t)e^{-\rho_1t}\right|^2\right]=\frac{\E\left[ \left|\xi_i^TS(t)\right|^2\right]}{e^{2\rho_1 t}}
+\end{align*}
+
+As seen in Athreya's work~\cite[Equation (44), Section~4]{SomeResults}, we have:
+\begin{equation}\label{eq:second_moment_int}
+    \E[|\xi_i^T S(t)|^2 \mid S(0)=e_1]
+    =e^{2at}|(\xi_{i})_{1}|^2+\sum_{j=1}^{n}c_j\int_0^{t}e^{2a(t-\tau)}m_{1,j}(\tau)\,d\tau
+\end{equation}
+where $a=\operatorname{Re}(\rho_i)$ and
+$c_j=\overline{\xi_i}^{\,T}\dot C_j(0)\xi_i$ where~$C_j(t)$ is the covariance matrix of $S(t)$ given $S(0)=e_j$.
+
+Lemma~\ref{lem:second-moment-integral} in Appendix~\ref{apd:secondmoment} bounds each integral in Equation~\eqref{eq:second_moment_int} by $O\!\left(e^{\rho_1t}+e^{2at}\right)$.
+Dividing by $e^{2\rho_1t}$ gives
+\begin{align*}
+    \frac{\E\left[\left| \xi_i^T \cdot S(t)\right|^2\right]}{e^{2\rho_1 t}}=O\!\left(e^{2(a-\rho_1)t}+e^{-\rho_1 t}\right)
+\end{align*}
+ Therefore the second moments are ${O\!\left(e^{2(\operatorname{Re}(\rho_i )-\rho_1)t}+e^{-\rho_1 t}\right)}$.
+\end{proof}
+
+% Theorem 9
+\begin{theorem}[Convergence rate of the normalized stage counts]\label{thm:stage-count-discrepancy}
+Suppose that $n\geq2$, all stages have the same transition rate $\lambda>0$, and the population starts from one cell in stage~1.
+Let $u_1$ be the vector of limiting stage proportions from Theorem~\ref{thm:stage-fractions}, that is, the positive left eigenvector of $A$ for $\rho_1$ whose entries sum to one.
+Let $\delta=\rho_1-\operatorname{Re}(\rho_2)$ where~$\rho_2$ is an eigenvalue of second-largest real value.
+Let $D(t)$ denote the difference between the actual and predicted stage counts, normalized by the expected total number of cells:
+\[
+    D(t)=\frac{S(t)-|S(t)|_1u_1}{\E[|S(t)|_1]}.
+\]
+As $t\to\infty$, the following bounds hold.
+\begin{romanenumerate}
+    \item\label{part:stage-mean-error} The mean error satisfies $\left\|\E[D(t)]\right\|_2=O\!\left(e^{-\delta t}\right)$.
+    \item\label{part:stage-mean-square-error} The mean squared error satisfies $\E\!\left[\|D(t)\|_2^2\right]=O\!\left(e^{-2\delta t}+e^{-\rho_1t}\right)$.
+\end{romanenumerate}
+\end{theorem}
+\begin{proof}
+Write $\mathbf{1}$ for the all-ones vector.
+Since $S(0)=e_1$, the first row of $M(t)$ gives the expected stage counts, so the expected total number of cells is
+\[
+    \E[|S(t)|_1]=e_1^\top M(t)\mathbf{1}=e_1^\top e^{tA}\mathbf{1}.
+\]
+To compare this row sum with $e^{\rho_1t}$, observe that $e_1^\top M(t)\xi_1=e^{\rho_1t}(\xi_1)_1$.
+Since the entries of $M(t)$ are nonnegative and those of $\xi_1$ are positive, we obtain
+\[
+    \min_j(\xi_1)_j\,\E[|S(t)|_1]
+    \leq e^{\rho_1t}(\xi_1)_1
+    \leq \max_j(\xi_1)_j\,\E[|S(t)|_1].
+\]
+Thus $c(t)=e^{\rho_1t}/\E[|S(t)|_1]$ is bounded above and below by positive constants for all $t\geq0$.
+
+Since $\mathbf{1}^\top S(t)=|S(t)|_1$ and $\mathbf{1}^\top u_1=1$, the term in $u_1$ cancels when we subtract the counts given by the limiting proportions:
+\[
+    D(t)=c(t)\sum_{k=2}^n e^{-\rho_1t}W_k(t)\left(u_k-(\mathbf{1}^\top u_k)u_1\right).
+\]
+Since $\xi_k^\top u_j=0$ for $j\ne k$ and the $u_j$ form a basis, $\xi_k^\top u_k\ne0$.
+Thus $W_k(t)=\xi_k^\top S(t)/(\xi_k^\top u_k)$.
+By Proposition~\ref{prop:homogeneous-spectrum}, the largest real part among $\rho_2,\ldots,\rho_n$ occurs at $k=2$, since $\cos(2\pi(k-1)/n)$ is largest there among these indices.
+
+To show~(\ref{part:stage-mean-error}), take expectations in the sum for $D(t)$.
+By Lemma~\ref{lem:stage-first-moment}, each coefficient $\E[e^{-\rho_1t}W_k(t)]$ has magnitude $O\!\left(e^{(\operatorname{Re}(\rho_k)-\rho_1)t}\right)$, hence $O\!\left(e^{-\delta t}\right)$.
+Since $c(t)$ is deterministic and bounded and the vectors in parentheses are fixed, the triangle inequality gives~(\ref{part:stage-mean-error}).
+
+To show~(\ref{part:stage-mean-square-error}), apply Cauchy--Schwarz to the same sum.
+Since $c(t)^2$ is bounded, $\|D(t)\|_2^2$ is bounded by a constant times $\sum_{k=2}^n |e^{-\rho_1t}W_k(t)|^2$.
+Taking expectations and applying Lemma~\ref{lem:stage-second-moment} to each term gives~(\ref{part:stage-mean-square-error}).
+\end{proof}
+
+% Theorem 10
+\begin{theorem}[Stage reduction]\label{thm:stage-reduction}
+Let $n\geq 1$ be an integer and consider a $2n$-stage model with common transition rate~$\lambda_{2n}>0$ and a finite, nonempty initial population.
+Merge consecutive stages in pairs and give the resulting \mbox{$n$-stage} model the common transition rate
+\[
+    \lambda_n=\frac{\lambda_{2n}}{1+2^{1/2n}}.
+\]
+The two models have the same almost-sure asymptotic exponential growth rate.
+For each $j=1,\ldots,n$, the limiting fraction of cells in stage~$j$ of the reduced model equals the sum of the limiting fractions in stages~$2j-1$ and $2j$ of the original model, almost surely.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:population-growth} and Proposition~\ref{prop:homogeneous-spectrum}, the growth rate of an \mbox{$m$-stage} model with common transition rate~$\lambda_m$ is $\lambda_m\left(2^{1/m}-1\right)$.
+Since $2^{1/n}-1=\left(2^{1/2n}-1\right)\left(2^{1/2n}+1\right)$, the chosen rates satisfy
+\[
+    \lambda_n\left(2^{1/n}-1\right)=\lambda_{2n}\left(2^{1/2n}-1\right).
+\]
+Thus the two models have the same almost-sure asymptotic exponential growth rate, which proves the first claim.
+
+By Theorem~\ref{thm:stage-fractions} and Proposition~\ref{prop:homogeneous-spectrum}, the fraction of cells in stage~$i$ of the \mbox{$m$-stage} model converges almost surely to
+\[
+    p_i^{(m)}=\frac{2^{-(i-1)/m}}{\sum_{k=0}^{m-1}2^{-k/m}}.
+\]
+Write $q=2^{-1/2n}$.
+Grouping consecutive terms in the denominator gives $\sum_{k=0}^{2n-1}q^k=(1+q)\sum_{k=0}^{n-1}q^{2k}$.
+For each $j=1,\ldots,n$, this gives
+\[
+    p_{2j-1}^{2n}+p_{2j}^{2n}
+    =\frac{q^{2j-2}(1+q)}{(1+q)\sum_{k=0}^{n-1}q^{2k}}
+    =p_j^{(n)}.
+\]
+Thus the limiting fraction in stage~$j$ of the reduced model equals the combined limiting fraction in stages~$2j-1$ and~$2j$ of the original model, which proves the second claim.
+\end{proof}
+
+% Lemma 11
+\begin{lemma}\label{lem:second-moment-integral}
+In the homogeneous-rate model,
+fix $i\in\{2,\ldots,n\}$ and let $a=\operatorname{Re}(\rho_i)$.
+For each $j=1,\ldots,n$, as $t\to\infty$,
+\[
+    \int_0^t e^{2a(t-\tau)}m_{1,j}(\tau)\,d\tau
+    =O\!\left(e^{\rho_1t}+e^{2at}\right).
+\]
+\end{lemma}
+\begin{proof}
+Since $m_{1,j}(\tau)$ is the $(1,j)$ entry of $M(\tau)=e^{\tau A}$, we consider the matrix integral
+\[
+    \int_0^t e^{2a(t-\tau)}M(\tau)\,d\tau
+    =e^{2at}\int_0^t e^{-2a\tau}e^{\tau A}\,d\tau.
+\]
+We first bound the entries of $M(t)$.
+By Proposition~\ref{prop:homogeneous-spectrum}, the matrix~$A$ has a basis of eigenvectors, and $\operatorname{Re}(\rho_k)<\rho_1$ for $k=2,\ldots,n$.
+Thus $e^{-\rho_1t}M(t)$ acts as the identity on $\xi_1$ and as multiplication by $e^{(\rho_k-\rho_1)t}$ on each $\xi_k$ for $k=2,\ldots,n$.
+Since $u_1^\top\xi_1=1$ and $u_1^\top\xi_k=0$ for $k=2,\ldots,n$, it follows that $e^{-\rho_1t}M(t)\to\xi_1u_1^\top$.
+In particular, starting from $S(0)=e_1$, we obtain $e^{-\rho_1t}\E[S(t)]\to(\xi_1)_1u_1$ by taking the transpose of the first row.
+Every entry of $M(t)$ is therefore $O\!\left(e^{\rho_1t}\right)$.
+
+If $a=0$, the integral reduces to $\int_0^t e^{\tau A}\,d\tau$.
+Since $A$ has no zero eigenvalue by Proposition~\ref{prop:homogeneous-spectrum}, we then have
+\[
+    \int_0^t e^{\tau A}\,d\tau=\left(M(t)-I\right)A^{-1}.
+\]
+Each entry is $O\!\left(e^{\rho_1t}\right)$, which gives the claim in this case.
+
+If $a\ne0$, write $J(t)=\int_0^t e^{-2a\tau}e^{\tau A}\,d\tau$.
+Integration by parts gives
+\[
+    J(t)=\left.\frac{e^{-2a\tau}}{-2a}e^{\tau A}\right|_{\tau=0}^{t}
+         +\frac{1}{2a}A J(t).
+\]
+By Lemma~\ref{lemma:inversable}, $I-A/(2a)$ is invertible.
+Collecting the terms in $J(t)$ and multiplying by $e^{2at}$ yields
+\[
+    \int_0^t e^{2a(t-\tau)}M(\tau)\,d\tau
+    =\left(I-\frac{A}{2a}\right)^{-1}
+      \frac{e^{2at}I-M(t)}{2a}.
+\]
+The inverse is fixed, so the bound on the entries of $M(t)$ gives the claimed estimate for the $(1,j)$ entry.
+\end{proof}
+
+% Lemma 12
+\begin{lemma}\label{lemma:inversable}
+In the homogeneous-rate model, let $a=\operatorname{Re}(\rho_i)$ for some $i\in\{2,\ldots,n\}$.
+If $a\ne0$, the matrix $\left(I-\frac{1}{2a}A\right)$ is invertible.
+\end{lemma}
+\begin{proof}
+
+The matrix $B=\left( I-\frac{1}{2a}A\right)$ is singular if and only if $2a$ is an eigenvalue of A.
+
+By Proposition~\ref{prop:homogeneous-spectrum}, the eigenvalues of A are:
+ \begin{align*}
+    \rho_k = \lambda\left(2^{\nicefrac{1}{n}}\omega_k -1\right) \quad \omega_k=e^{\nicefrac{2\pi i(k-1)}{n}}\qquad \text{for } k=1,\ldots,n \text{ and } \lambda>0
+\end{align*}
+
+Assume for the sake of contradiction that~$B$ isn't invertible, then there are two eigenvalues~$\rho_j,\rho_k$ such that $2\operatorname{Re}(\rho_j)=\rho_k$.
+We have:
+\begin{align*}
+    \operatorname{Re}(\rho_j)=\operatorname{Re}\left(\lambda\left(2^{\nicefrac{1}{n}}\omega_j -1\right)\right)=\lambda\left(2^{\nicefrac{1}{n}}\cos\left(\frac{2\pi (j-1)}{n}\right) -1\right)
+\end{align*}
+Since $\operatorname{Re}(\rho_j)\in\R$, then $\rho_k\in\R$ and thus $\rho_k=\lambda\left(\pm2^{\nicefrac{1}{n}}-1\right)$
+And so:
+\begin{align*}
+    2\operatorname{Re}(\rho_j)=\rho_k &\Leftrightarrow  2\lambda\left(2^{\nicefrac{1}{n}}\cos\left(\frac{2\pi (j-1)}{n}\right) -1\right) = \lambda\left(\pm2^{\nicefrac{1}{n}}-1\right)\\
+    &\Leftrightarrow  2\cdot 2^{\nicefrac{1}{n}}\cos\left(\frac{2\pi (j-1)}{n}\right)-2  = \pm2^{\nicefrac{1}{n}}-1\\ &\Leftrightarrow
+    2\cdot 2^{\nicefrac{1}{n}}\cos\left(\frac{2\pi (j-1)}{n}\right)  = \pm2^{\nicefrac{1}{n}}+1\\ &\Leftrightarrow
+    2\cdot \cos\left(\frac{2\pi (j-1)}{n}\right)  = \frac{\pm2^{\nicefrac{1}{n}}+1}{ 2^{\nicefrac{1}{n}}}\\ &\Leftrightarrow
+    2\cdot \cos\left(\frac{2\pi (j-1)}{n}\right)  = \pm 1+\frac{1}{2^{\nicefrac{1}{n}}}
+\end{align*}
+The left-hand side is $\omega_j+\omega_j^{-1}$, a sum of two roots of unity and hence an algebraic integer.
+Subtracting the integer $\pm1$ from both sides would therefore make $2^{-1/n}$ an algebraic integer.
+Its $n$\textsuperscript{th} power would then also be an algebraic integer, but this power is $1/2$ and every rational algebraic integer is an integer.
+Thus $2a$ cannot be an eigenvalue of $A$, so $B$ is invertible.
+\end{proof}
